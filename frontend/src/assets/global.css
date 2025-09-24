@@ -1,0 +1,11 @@
+/* src/assets/reset.css 或 src/styles/global.css */
+
+html, body, #app, main {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}

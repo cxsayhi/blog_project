@@ -1,0 +1,62 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: my-blog-app
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/blog?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: mysqltcx123
+  security:
+    enabled: true # 确保这里设置为 true，尽管通常默认启用
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password: # 如果有密码，请在这里填写
+    client-type: lettuce
+    lettuce:
+      pool:
+        enabled: true
+        max-active: 10
+        max-idle: 10
+        min-idle: 1
+        time-between-eviction-runs: 10s
+
+  jackson:
+    default-property-inclusion: non_null
+
+# JWT 配置
+jwt:
+  secret: tcx123# ⚠️ 强烈建议替换为一个更长、更复杂的随机字符串！
+  expiration: 12 # JWT Token 的过期时间，单位：小时
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath:/org/example/mapper/*.xml  # Path to your mapper XML files, if using XML
+  type-aliases-package: org.example.poo  # Path to your model classes (User, etc.)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: shutdown
+  endpoint:
+    shutdown:
+      enabled: true
+
+aliyun:
+  oss:
+    endpoint: oss-cn-hangzhou.aliyuncs.com
+    access-key-id: LTAI5tM1qTpmZtLphFdgyJJ5
+    access-key-secret: iNy16ww3hKxRxB01snMn5isk7wDBLS
+    bucket-name: blog-avater1
+    url-prefix: https://blog-avater1.oss-cn-hangzhou.aliyuncs.com/
+
+recommendation:
+  api:
+    base-url: http://localhost:8000

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mapper.BlogMapper">
+
+    <!-- 批量插入 tag_passage -->
+    <insert id="insertBatchTags" parameterType="java.util.List">
+        INSERT INTO blog_tag (blog_id, tag_id)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.blogId}, #{item.tagId})
+        </foreach>
+    </insert>
+    
+    <insert id="insert" parameterType="org.example.pojo.Blog" useGeneratedKeys="true" keyProperty="id">
+        insert into blog(user_id, title, content, view_count, like_count, created_at, updated_at)
+        values (#{userId},#{title},#{content},0,0,#{createdAt},#{updatedAt})
+    </insert>
+
+    <delete id="deleteBlogLikePairs" parameterType="java.util.List">
+        <if test="likeIds != null and !likeIds.isEmpty()">
+            delete from like_table where id in
+            <foreach collection="likeIds" item="item" separator=","  open="(" close=")">
+                #{item}
+            </foreach>
+        </if>
+    </delete>
+</mapper>

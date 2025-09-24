@@ -1,0 +1,31 @@
+{
+    "compilerOptions": {
+      "target": "esnext",
+      "module": "esnext", 
+      "moduleResolution": "node",
+      "jsx": "preserve",
+      "esModuleInterop": true,
+      "allowJs": true,               // 仍允许 .js 文件被检查
+      "checkJs": false,              // 不去检查 .js 文件（可选）
+      "noEmit": true,                // **关键**：不生成任何输出文件
+      "strict": false,            // 关闭所有 strict 家族检查
+    "noImplicitAny": false,     // 允许隐式 any
+    "strictNullChecks": false,  // 允许 null/undefined
+
+      "skipLibCheck": true,
+      "forceConsistentCasingInFileNames": true,
+      "baseUrl": ".",
+      "paths": {
+        "@/*": ["src/*"]
+      }
+    },
+    "include": [
+      "src/**/*.ts",
+      "src/**/*.d.ts",
+      "src/**/*.vue"
+    ],
+    "exclude": [
+      "node_modules"
+    ]
+  }
+  
