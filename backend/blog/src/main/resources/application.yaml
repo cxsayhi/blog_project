@@ -52,8 +52,8 @@ management:
 aliyun:
   oss:
     endpoint: oss-cn-hangzhou.aliyuncs.com
-    access-key-id: LTAI5tM1qTpmZtLphFdgyJJ5
-    access-key-secret: iNy16ww3hKxRxB01snMn5isk7wDBLS
+    access-key-id: 
+    access-key-secret: 
     bucket-name: blog-avater1
     url-prefix: https://blog-avater1.oss-cn-hangzhou.aliyuncs.com/
 
